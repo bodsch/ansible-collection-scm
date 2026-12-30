@@ -1,6 +1,8 @@
 # coding: utf-8
 from __future__ import annotations, unicode_literals
 
+import re
+
 import pytest
 from helper.molecule import get_vars, infra_hosts, local_facts
 
@@ -47,3 +49,21 @@ def test_open_port(host, get_vars):
 
     service = host.socket(f"tcp://{listen_address}")
     assert service.is_listening
+
+
+def test_configured_secrets_survive_config_update(host, get_vars):
+    """
+    The converge step changes an existing forgejo.ini.
+    The configured secrets must still be in place afterwards.
+    """
+    config_dir = get_vars.get("forgejo_config_dir", "/etc/forgejo")
+    internal_token = get_vars.get("forgejo_security").get("internal_token")
+    jwt_secret = get_vars.get("forgejo_oauth2").get("jwt_secret")
+
+    lines = [
+        re.sub(r"\s*=\s*", " = ", line.strip(), count=1)
+        for line in host.file(f"{config_dir}/forgejo.ini").content_string.splitlines()
+    ]
+
+    assert f"INTERNAL_TOKEN = {internal_token}" in lines
+    assert f"JWT_SECRET = {jwt_secret}" in lines
