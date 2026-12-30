@@ -29,10 +29,10 @@ MAX_TOKEN_LENGTH = {{ values.max_token_length }}
   {% endif %}
   {% if forgejo_version is version_compare('1.20', '>=') %}
     {% if values.default_applications | default([]) | count > 0 %}
-DEFAULT_APPLICATIONS = {{ values.default_applications | join(', ') }} ; git-credential-oauth, git-credential-manager, tea
+DEFAULT_APPLICATIONS = {{ values.default_applications | join(', ') }}
     {% endif %}
     {% if values.jwt_secret_uri | default('') | string | length > 0 %}
-JWT_SECRET_URI = {{ values.jwt_secret_uri }} ; file:/etc/gitea/oauth2_jwt_secret
+JWT_SECRET_URI = {{ values.jwt_secret_uri }}
     {% endif %}
   {% endif %}
 {% endif %}

@@ -77,7 +77,9 @@ options:
 notes:
   - Only updates the configuration file if relevant changes are detected.
   - Ignores automatic Forgejo-generated values such as INTERNAL_TOKEN
-    in C(security) and JWT_SECRET in C(oauth2).
+    in C(security) and JWT_SECRET in C(oauth2) when comparing the files.
+  - An update writes the configured value of these keys and keeps the existing
+    one when none is configured.
   - "Supports check mode: changes are reported, no files are written."
 """
 
@@ -129,9 +131,9 @@ class ForgejoConfigCompare:
     Compare and update Forgejo configuration files.
 
     The comparison is performed section-by-section using `ForgejoIni` checksums.
-    Sections and keys configured in `ignore_map` are excluded from checksum and merge
-    operations to prevent changes caused by Forgejo runtime-generated secrets from
-    triggering updates and restarts.
+    Sections and keys configured in `ignore_map` are excluded from the checksums
+    to prevent changes caused by Forgejo runtime-generated secrets from triggering
+    updates and restarts. The merged file keeps these keys.
 
     This class performs:
     - Validation of input paths and owner/group values.

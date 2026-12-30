@@ -47,6 +47,11 @@ forgejo_security:
   install_lock: true
   internal_token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYmYiOjE2ODEyMjMxMjR9.tTmy5Nuv6_p66VZCxASiviwKSZCFk9GXggQ1-naqH7g
 
+forgejo_oauth2:
+  enabled: true
+  jwt_signing_algorithm: HS256
+  jwt_secret: OkAglKI7wKkBlT1l5YyncFM-vyDpQbEZefzQKcaoVxE
+
 forgejo_admin_user:
   username: "root"
   password: "{{ vault__forgejo.root }}"
